@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "mods": [
+    {
+      "id": "pastel-paw-cursor",
+      "name": "Pastel Paw",
+      "author": "Soulstrap",
+      "category": "Cursor",
+      "description": "A pink-to-lavender arrow with a little paw on its tail. :3",
+      "version": "1.0",
+      "preview": "previews/pastel-paw-cursor.png",
+      "download": "packs/pastel-paw-cursor.zip",
+      "sha256": "ad79b8b918b0b3ee25e67e8b673f9f2ad6705f5703ba66ba479a770317816748",
+      "size": 4462,
+      "files": [
+        "content/textures/Cursors/KeyboardMouse/ArrowFarCursor.png",
+        "content/textures/Cursors/KeyboardMouse/ArrowCursor.png"
+      ]
+    },
+    {
+      "id": "soul-flame-cursor",
+      "name": "Soul Flame",
+      "author": "Soulstrap",
+      "category": "Cursor",
+      "description": "Soulstrap\u0027s own colours: a violet-to-cyan arrow with a crisp white edge.",
+      "version": "1.0",
+      "preview": "previews/soul-flame-cursor.png",
+      "download": "packs/soul-flame-cursor.zip",
+      "sha256": "676f1e4a5d081e4603dac7a99d656bcda8ca25789ac057c80d7eb9a3f5fb35be",
+      "size": 3614,
+      "files": [
+        "content/textures/Cursors/KeyboardMouse/ArrowFarCursor.png",
+        "content/textures/Cursors/KeyboardMouse/ArrowCursor.png"
+      ]
+    },
+    {
+      "id": "neon-dot-crosshair",
+      "name": "Neon Dot",
+      "author": "Soulstrap",
+      "category": "Cursor",
+      "description": "A small glowing ring with a dot, centred on where you click. Clean for shooters.",
+      "version": "1.0",
+      "preview": "previews/neon-dot-crosshair.png",
+      "download": "packs/neon-dot-crosshair.zip",
+      "sha256": "60cae8b8655d30f8d80aa55dafea3ebbc4712196909ff7376d5128245e9f4204",
+      "size": 4710,
+      "files": [
+        "content/textures/Cursors/KeyboardMouse/ArrowFarCursor.png",
+        "content/textures/Cursors/KeyboardMouse/ArrowCursor.png"
+      ]
+    },
+    {
+      "id": "soft-pop-death-sound",
+      "name": "Soft Pop",
+      "author": "Soulstrap",
+      "category": "Sound",
+      "description": "Swaps the death sound for a soft, bubbly pop.",
+      "version": "1.0",
+      "preview": "previews/soft-pop-death-sound.png",
+      "previewSound": "previews/soft-pop-death-sound.wav",
+      "download": "packs/soft-pop-death-sound.zip",
+      "sha256": "a8b3ba0f0cf9600539e70717abf3b653efaf4d931b6ae7b941cbb03033e27607",
+      "size": 4185,
+      "files": [
+        "content/sounds/ouch.ogg"
+      ]
+    },
+    {
+      "id": "retro-blip-death-sound",
+      "name": "Retro Blip",
+      "author": "Soulstrap",
+      "category": "Sound",
+      "description": "Four falling 8-bit notes, like losing a life in an old arcade game.",
+      "version": "1.0",
+      "preview": "previews/retro-blip-death-sound.png",
+      "previewSound": "previews/retro-blip-death-sound.wav",
+      "download": "packs/retro-blip-death-sound.zip",
+      "sha256": "90d327ee7c4cea18122c2a1c451c815fd5cc103f2d44346eb8901cb9256ea812",
+      "size": 7893,
+      "files": [
+        "content/sounds/ouch.ogg"
+      ]
+    }
+  ]
+}
