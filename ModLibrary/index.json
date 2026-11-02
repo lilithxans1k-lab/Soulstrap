@@ -22,7 +22,7 @@
       "name": "Soul Flame",
       "author": "Soulstrap",
       "category": "Cursor",
-      "description": "Soulstrap\u0027s own colours: a violet-to-cyan arrow with a crisp white edge.",
+      "description": "Soulstrap's own colours: a violet-to-cyan arrow with a crisp white edge.",
       "version": "1.0",
       "preview": "previews/soul-flame-cursor.png",
       "download": "packs/soul-flame-cursor.zip",
@@ -79,6 +79,164 @@
       "size": 7893,
       "files": [
         "content/sounds/ouch.ogg"
+      ]
+    },
+    {
+      "id": "sunset-cursor",
+      "name": "Sunset",
+      "author": "Soulstrap",
+      "category": "Cursor",
+      "description": "A warm orange-to-pink arrow with a white edge.",
+      "version": "1.0",
+      "preview": "previews/sunset-cursor.png",
+      "download": "packs/sunset-cursor.zip",
+      "sha256": "cadf22bb05e522b1443d7962d6c646b2607056b25f4c4c2970582f9568e77bbf",
+      "size": 3608,
+      "files": [
+        "content/textures/Cursors/KeyboardMouse/ArrowCursor.png",
+        "content/textures/Cursors/KeyboardMouse/ArrowFarCursor.png"
+      ]
+    },
+    {
+      "id": "midnight-cursor",
+      "name": "Midnight",
+      "author": "Soulstrap",
+      "category": "Cursor",
+      "description": "A dark arrow with a violet glow edge. Easy to spot on bright maps.",
+      "version": "1.0",
+      "preview": "previews/midnight-cursor.png",
+      "download": "packs/midnight-cursor.zip",
+      "sha256": "051901b8467989e9d488250f1e1a5cbed4b188b19be682b43c37634526f2d77c",
+      "size": 3872,
+      "files": [
+        "content/textures/Cursors/KeyboardMouse/ArrowCursor.png",
+        "content/textures/Cursors/KeyboardMouse/ArrowFarCursor.png"
+      ]
+    },
+    {
+      "id": "frost-cursor",
+      "name": "Frost",
+      "author": "Soulstrap",
+      "category": "Cursor",
+      "description": "An icy white-to-blue arrow with a little sparkle.",
+      "version": "1.0",
+      "preview": "previews/frost-cursor.png",
+      "download": "packs/frost-cursor.zip",
+      "sha256": "32b8a6af88dc9b12746ab824928b69b3e69c5854297072675697e36bd688807b",
+      "size": 4134,
+      "files": [
+        "content/textures/Cursors/KeyboardMouse/ArrowCursor.png",
+        "content/textures/Cursors/KeyboardMouse/ArrowFarCursor.png"
+      ]
+    },
+    {
+      "id": "pixel-cursor",
+      "name": "Pixel",
+      "author": "Soulstrap",
+      "category": "Cursor",
+      "description": "A chunky 8-bit arrow in mint green.",
+      "version": "1.0",
+      "preview": "previews/pixel-cursor.png",
+      "download": "packs/pixel-cursor.zip",
+      "sha256": "a5e8012068ee4a0cc3314b4b87a901615e167c1cac2a7de672b8f8803fa60c80",
+      "size": 994,
+      "files": [
+        "content/textures/Cursors/KeyboardMouse/ArrowCursor.png",
+        "content/textures/Cursors/KeyboardMouse/ArrowFarCursor.png"
+      ]
+    },
+    {
+      "id": "soul-shiftlock",
+      "name": "Soul Lock",
+      "author": "Soulstrap",
+      "category": "Shift lock",
+      "description": "Swaps the shift-lock cursor for a ring in Soulstrap's colours.",
+      "version": "1.0",
+      "preview": "previews/soul-shiftlock.png",
+      "download": "packs/soul-shiftlock.zip",
+      "sha256": "b31dfa9578f32074abaa7787a8b0da099760b9c08914d79945dcd4a3eab8ce09",
+      "size": 2752,
+      "files": [
+        "content/textures/MouseLockedCursor.png"
+      ]
+    },
+    {
+      "id": "tiny-plus-shiftlock",
+      "name": "Tiny Plus",
+      "author": "Soulstrap",
+      "category": "Shift lock",
+      "description": "A small, clean plus with a red centre for shift lock. Great for aiming.",
+      "version": "1.0",
+      "preview": "previews/tiny-plus-shiftlock.png",
+      "download": "packs/tiny-plus-shiftlock.zip",
+      "sha256": "d800940d2dca1b74d14692389b2ec8bf08dcd065fd5846af320455d8ebf7c0cb",
+      "size": 964,
+      "files": [
+        "content/textures/MouseLockedCursor.png"
+      ]
+    },
+    {
+      "id": "coin-ding-death-sound",
+      "name": "Coin Ding",
+      "author": "Soulstrap",
+      "category": "Sound",
+      "description": "Swaps the death sound for a two-note coin ding.",
+      "version": "1.0",
+      "preview": "previews/coin-ding-death-sound.png",
+      "previewSound": "previews/coin-ding-death-sound.wav",
+      "download": "packs/coin-ding-death-sound.zip",
+      "sha256": "fd54eea6ca582ee1776e3970cc0c0bdd83a720d1ab4df817e60f4dbf2c763ed0",
+      "size": 4964,
+      "files": [
+        "content/sounds/ouch.ogg"
+      ]
+    },
+    {
+      "id": "glass-chime-death-sound",
+      "name": "Glass Chime",
+      "author": "Soulstrap",
+      "category": "Sound",
+      "description": "Swaps the death sound for a soft glassy chime.",
+      "version": "1.0",
+      "preview": "previews/glass-chime-death-sound.png",
+      "previewSound": "previews/glass-chime-death-sound.wav",
+      "download": "packs/glass-chime-death-sound.zip",
+      "sha256": "ae3b54f80bb72178b841f414e3567e124c4189f6e8b38637667176c4e77a061a",
+      "size": 5695,
+      "files": [
+        "content/sounds/ouch.ogg"
+      ]
+    },
+    {
+      "id": "bass-thump-death-sound",
+      "name": "Bass Thump",
+      "author": "Soulstrap",
+      "category": "Sound",
+      "description": "Swaps the death sound for a deep, punchy thump.",
+      "version": "1.0",
+      "preview": "previews/bass-thump-death-sound.png",
+      "previewSound": "previews/bass-thump-death-sound.wav",
+      "download": "packs/bass-thump-death-sound.zip",
+      "sha256": "46dbac56dceec3e3b58f9154ae56747856b722e7e41e389c24deaeef9d932b6f",
+      "size": 4070,
+      "files": [
+        "content/sounds/ouch.ogg"
+      ]
+    },
+    {
+      "id": "spring-jump-sound",
+      "name": "Spring",
+      "author": "Soulstrap",
+      "category": "Sound",
+      "description": "Swaps the jump sound for a bouncy little spring.",
+      "version": "1.0",
+      "preview": "previews/spring-jump-sound.png",
+      "previewSound": "previews/spring-jump-sound.wav",
+      "download": "packs/spring-jump-sound.zip",
+      "sha256": "179a4d6236ef85b76f4fbe637e36dc41383a48d4b50fb3df9a8b34639b02a2cd",
+      "size": 1722,
+      "files": [
+        "content/sounds/action_jump.mp3"
       ]
     }
   ]
