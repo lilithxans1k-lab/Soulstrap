@@ -1,0 +1,5 @@
+{
+  "version": "0.10.1",
+  "windows": { "file": "Soulstrap-0.10.1.exe", "url": "https://dl.soulstrap.cc/Soulstrap-0.10.1.exe", "sha256": "702c9a2270e8efae086228cfbc465486a1db210ff72b9c0a168c2af6583edefc" },
+  "linux": { "file": "Soulstrap-0.10.1-x86_64.AppImage", "url": "https://dl.soulstrap.cc/Soulstrap-0.10.1-x86_64.AppImage", "sha256": "531d7c0faabc8546d0ee94d5d1201e321806fe76258b68c8646a4ece74d2e2f2" }
+}
