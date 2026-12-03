@@ -156,3 +156,5 @@ footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 560px; te
 .advent-banner { text-decoration: none; color: #fde68a; border-color: #f43f5e66; background: linear-gradient(100deg, rgba(244,63,94,.18), rgba(34,197,94,.14)); margin-bottom: 10px; }
 .advent-banner:hover { border-color: #fde68a; }
 .advent-banner[hidden], .advent-link[hidden] { display: none; }
+.beta-note { max-width: 720px; margin: 26px auto 0; padding: 14px 18px; border-radius: 14px; text-align: center; color: var(--text);
+  background: linear-gradient(100deg, rgba(255,138,216,.14), rgba(195,166,255,.14)); border: 1px solid rgba(255,138,216,.35); }
