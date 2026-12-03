@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soulstrap Advent Calendar</title>
+<meta name="description" content="24 doors through December: festive Soulstrap themes and tips, one a day.">
+<meta property="og:title" content="Soulstrap Advent Calendar">
+<meta property="og:description" content="A festive theme or tip for every day of December.">
+<meta property="og:image" content="https://soulstrap.cc/img/logo-xmas.png">
+<meta name="theme-color" content="#0c0b16">
+<link rel="icon" href="img/logo-xmas.png">
+<link rel="stylesheet" href="style.css">
+<style>
+  .snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .advent-head { text-align: center; padding: 70px 0 10px; position: relative; z-index: 1; }
+  .advent-head img { width: 110px; height: 110px; margin: 0 auto 10px; filter: drop-shadow(0 12px 30px rgba(244,63,94,.35)); }
+  .advent-head h1 { font-size: clamp(40px, 7vw, 68px); }
+  .xmas { background: linear-gradient(100deg, #f43f5e, #fde68a 50%, #22c55e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .doors { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin: 40px auto 0; max-width: 980px; }
+  .door { position: relative; aspect-ratio: 1; border-radius: 16px; border: 1px solid var(--border); background: linear-gradient(160deg, #1d1838, #141127); color: var(--text);
+    cursor: pointer; font: 700 30px 'Inter Display', Inter, sans-serif; display: grid; place-items: center; transition: transform .15s, border-color .15s, box-shadow .2s; overflow: hidden; }
+  .door::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.08), transparent 55%); }
+  .door::after { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 6px; transform: translateX(-50%); background: linear-gradient(#f43f5e, #be123c); opacity: .55; }
+  .door span { position: relative; z-index: 1; text-shadow: 0 2px 10px #000a; }
+  .door:hover:not(.locked) { transform: translateY(-3px) rotate(-1deg); border-color: #f43f5e; box-shadow: 0 14px 40px -16px rgba(244,63,94,.7); }
+  .door.today { border-color: #fde68a; box-shadow: 0 0 0 2px #fde68a55, 0 14px 40px -16px rgba(253,230,138,.7); animation: glow 2.4s ease-in-out infinite; }
+  .door.opened { background: linear-gradient(160deg, #13241a, #0f1b14); }
+  .door.opened::after { opacity: 0; }
+  .door.opened span { font-size: 26px; }
+  .door.locked { cursor: not-allowed; opacity: .45; }
+  .door.locked::after { opacity: .25; }
+  .door.big { grid-column: span 2; grid-row: span 2; font-size: 54px; }
+  @keyframes glow { 50% { box-shadow: 0 0 0 4px #fde68a33, 0 18px 50px -12px rgba(253,230,138,.8); } }
+  .note { position: relative; z-index: 1; text-align: center; color: var(--muted); margin-top: 22px; font-size: 14px; }
+  dialog { border: 1px solid var(--border); border-radius: 20px; background: var(--surface); color: var(--text); padding: 0; width: min(460px, calc(100vw - 32px)); }
+  dialog::backdrop { background: rgba(6,5,12,.7); backdrop-filter: blur(4px); }
+  .gift { padding: 26px 26px 22px; text-align: center; }
+  .gift .day { color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+  .gift h2 { font-size: 26px; margin: 6px 0 8px; }
+  .gift p { color: var(--muted); margin: 0 0 16px; }
+  .gift .icon { font-size: 54px; line-height: 1; margin: 6px 0 8px; }
+  .gift .swatch { height: 78px; border-radius: 14px; margin: 8px 0 14px; border: 1px solid var(--border); }
+  .gift code { display: block; word-break: break-all; text-align: left; font-size: 12px; padding: 10px 12px; border-radius: 10px; margin-bottom: 12px; }
+  .gift img { width: 180px; margin: 6px auto 14px; }
+  .gift .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .gift button.btn { font: inherit; cursor: pointer; }
+  .gift .small { font-size: 12.5px; color: var(--muted); margin: 12px 0 0; }
+  @media (max-width: 760px) { .doors { grid-template-columns: repeat(4, 1fr); gap: 10px; } .door { font-size: 22px; } .door.big { font-size: 40px; } }
+  @media (max-width: 420px) { .doors { grid-template-columns: repeat(3, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { .snow { display: none; } .door.today { animation: none; } }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+<canvas class="snow" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="brand" href="/"><img src="img/logo-xmas.png" alt="" width="28" height="28">Soulstrap</a>
+  <nav>
+    <a href="/#features">Features</a>
+    <a href="/#plus">Plus</a>
+    <a class="btn small" href="/#download">Download</a>
+  </nav>
+</header>
+
+<main>
+  <section class="advent-head">
+    <img src="img/logo-xmas.png" alt="">
+    <h1>Advent <span class="xmas">Calendar</span></h1>
+    <p class="lead">A door for every day until Christmas. Behind each one: a festive theme for Soulstrap, or a tip you might not know.</p>
+  </section>
+  <div class="doors" id="doors"></div>
+  <p class="note" id="note"></p>
+</main>
+
+<dialog id="gift"><div class="gift" id="giftBody"></div></dialog>
+
+<footer>
+  <div class="brand"><img src="img/logo-256.png" alt="" width="22" height="22">Soulstrap</div>
+  <p>Soulstrap is a fan-made project and isn't affiliated with or endorsed by Roblox Corporation. Roblox is a trademark of Roblox Corporation.</p>
+</footer>
+
+<script>
+const DAYS = [{"kind": "theme", "title": "Theme: Candy Cane", "text": "Red and white, like the stripes on a candy cane.", "code": "SOUL-MXxDYW5keSBDYW5lfCMxQTBGMTJ8IzJBMTUxOXwjRkZGMUYyfCNGNDNGNUV8I0ZGRkZGRg", "colors": ["#1A0F12", "#F43F5E", "#FFFFFF"]}, {"kind": "tip", "title": "Save the moment", "text": "Turn on Clips in Integrations, then press your clip key (Alt+C unless you change it) to save the last moments of your game.", "icon": "🎬"}, {"kind": "theme", "title": "Theme: Snowfall", "text": "A bright, snowy light theme.", "code": "SOUL-MXxTbm93ZmFsbHwjRUVGNEZCfCNGRkZGRkZ8IzE2MjMzQXwjM0I4MkY2fA", "colors": ["#EEF4FB", "#3B82F6", "#3B82F6"]}, {"kind": "tip", "title": "Trim it for Discord", "text": "Every clip has a Trim button: cut it down to the good part and shrink it to fit Discord's 10 MB limit.", "icon": "✂️"}, {"kind": "theme", "title": "Theme: Mistletoe", "text": "Deep green with a little red.", "code": "SOUL-MXxNaXN0bGV0b2V8IzBDMTQxMHwjMTQyMjFBfCNFQ0Y3RUZ8IzIyQzU1RXwjRUY0NDQ0", "colors": ["#0C1410", "#22C55E", "#EF4444"]}, {"kind": "tip", "title": "A crosshair for every game", "text": "The crosshair maker can give any game its own crosshair, and Soulstrap switches to it by itself.", "icon": "🎯"}, {"kind": "theme", "title": "Theme: Gingerbread", "text": "Warm brown and icing gold.", "code": "SOUL-MXxHaW5nZXJicmVhZHwjMUExMjBDfCMyQTFEMTN8I0ZGRjNFNnwjRDk3NzA2fCNGREU2OEE", "colors": ["#1A120C", "#D97706", "#FDE68A"]}, {"kind": "tip", "title": "Holiday break? Don't get kicked", "text": "Anti-AFK (Integrations) stops Roblox kicking you after 20 minutes idle. It's off until you turn it on.", "icon": "☕"}, {"kind": "theme", "title": "Theme: Northern Lights", "text": "Cyan fading into violet, like the aurora.", "code": "SOUL-MXxOb3J0aGVybiBMaWdodHN8IzA3MTAxQXwjMEYxQzJCfCNFNkY2RkZ8IzIyRDNFRXwjQTc4QkZB", "colors": ["#07101A", "#22D3EE", "#A78BFA"]}, {"kind": "tip", "title": "Show your friends what you're playing", "text": "Discord status shows your game with a Join button, so friends can hop straight into your server.", "icon": "💬"}, {"kind": "theme", "title": "Theme: Hot Cocoa", "text": "Cosy chocolate tones.", "code": "SOUL-MXxIb3QgQ29jb2F8IzE0MEQwQXwjMjIxNjEyfCNGQkVERTR8I0I0NTMwOXw", "colors": ["#140D0A", "#B45309", "#B45309"]}, {"kind": "tip", "title": "The Christmas theme is open", "text": "Settings → Theme: the seasonal Christmas theme is only open in December.", "icon": "🎄"}, {"kind": "theme", "title": "Theme: Tinsel", "text": "Gold and silver sparkle.", "code": "SOUL-MXxUaW5zZWx8IzBGMEQxOHwjMUIxODI4fCNGNEYxRkZ8I0ZBQ0MxNXwjRTVFN0VC", "colors": ["#0F0D18", "#FACC15", "#E5E7EB"]}, {"kind": "tip", "title": "Titles for your playtime", "text": "Every 20 hours in a game earns the next title, from Regular all the way to Ascended at 1000 hours.", "icon": "🏆"}, {"kind": "theme", "title": "Theme: Frostbite", "text": "Icy blues.", "code": "SOUL-MXxGcm9zdGJpdGV8IzBBMTQyMHwjMTIyMDJGfCNFOEY0RkZ8IzdERDNGQ3wjRTBGMkZF", "colors": ["#0A1420", "#7DD3FC", "#E0F2FE"]}, {"kind": "tip", "title": "Pick your server", "text": "The Servers page lists every server of a game, so you can join the one you want.", "icon": "🌍"}, {"kind": "theme", "title": "Theme: Fireplace", "text": "Embers glowing orange and red.", "code": "SOUL-MXxGaXJlcGxhY2V8IzE0MEEwOHwjMjQxMjBFfCNGRkVERTZ8I0Y5NzMxNnwjRjQzRjVF", "colors": ["#140A08", "#F97316", "#F43F5E"]}, {"kind": "tip", "title": "Keep your streak alive", "text": "Play on Christmas Day too: your play streak counts every day you play.", "icon": "🔥"}, {"kind": "theme", "title": "Theme: Silent Night", "text": "Midnight blue with a starry gold.", "code": "SOUL-MXxTaWxlbnQgTmlnaHR8IzA4MEExOHwjMTExNTJBfCNFOUVDRkZ8IzgxOENGOHwjRkRFNjhB", "colors": ["#080A18", "#818CF8", "#FDE68A"]}, {"kind": "tip", "title": "\"Soulstrap, clip that\"", "text": "On Windows, turn on voice clipping and just say it to save a clip, no keys needed.", "icon": "🎙️"}, {"kind": "tip", "title": "Share your profile", "text": "Your profile card shows off your badges, title and achievements. Save it as an image and post it anywhere.", "icon": "✨"}, {"kind": "tip", "title": "Roblox on Linux", "text": "Got a Linux PC for Christmas? Soulstrap runs there too, and sets up Sober for you.", "icon": "🐧"}, {"kind": "tip", "title": "Your year, wrapped", "text": "Open Sessions → Wrapped to see your year on Roblox as a card you can share.", "icon": "🎁"}, {"kind": "gift", "title": "Merry Christmas!", "text": "Thanks for playing with Soulstrap this year. Here's the Christmas logo, yours to keep.", "image": "img/logo-xmas.png"}];
+// The order the doors sit in (so it's a hunt, not a list). Day 24 is the big one.
+const ORDER = [7, 19, 3, 12, 24, 1, 15, 9, 21, 5, 17, 11, 2, 23, 8, 14, 20, 4, 10, 16, 22, 6, 13, 18];
+
+const now = new Date();
+// ?day=5 previews December 5th, only outside December (so nobody peeks ahead during the real thing).
+const testDay = now.getMonth() === 11 ? 0 : Number(new URLSearchParams(location.search).get('day')) || 0;
+const inDecember = testDay > 0 || now.getMonth() === 11;
+const today = testDay || (now.getMonth() === 11 ? now.getDate() : 0);
+const KEY = `soulstrap-advent-${now.getFullYear()}`;
+let opened = [];
+try { opened = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { opened = []; }
+const remember = (d) => { if (!opened.includes(d)) opened.push(d); try { localStorage.setItem(KEY, JSON.stringify(opened)); } catch {} };
+
+const doors = document.getElementById('doors');
+const note = document.getElementById('note');
+function draw() {
+  doors.innerHTML = '';
+  for (const d of ORDER) {
+    const b = document.createElement('button');
+    const locked = !inDecember || d > today;
+    b.className = 'door' + (d === 24 ? ' big' : '') + (locked ? ' locked' : '') + (d === today ? ' today' : '') + (opened.includes(d) ? ' opened' : '');
+    b.innerHTML = `<span>${opened.includes(d) && !locked ? (DAYS[d - 1].icon || (DAYS[d - 1].kind === 'theme' ? '🎨' : '🎁')) : d}</span>`;
+    b.title = locked ? `Opens on ${d} December` : `Day ${d}`;
+    b.setAttribute('aria-label', locked ? `Day ${d}, opens on ${d} December` : `Open day ${d}`);
+    b.onclick = () => { if (locked) { b.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-4px)' }, { transform: 'translateX(4px)' }, { transform: 'translateX(0)' }], 260); return; } open(d); };
+    doors.append(b);
+  }
+  note.textContent = !inDecember ? 'The doors open from 1 December. See you then!'
+    : today > 24 ? 'Merry Christmas! Every door is open: catch up on any you missed.'
+    : `Today is door ${today}. ${24 - today ? `${24 - today} more to go.` : 'The last one!'}`;
+}
+
+const dialog = document.getElementById('gift');
+const body = document.getElementById('giftBody');
+function open(d) {
+  const g = DAYS[d - 1];
+  remember(d);
+  let inner = `<div class="day">Day ${d}</div><h2>${g.title}</h2>`;
+  if (g.kind === 'theme') {
+    inner += `<div class="swatch" style="background: linear-gradient(120deg, ${g.colors[0]} 0 38%, ${g.colors[1]} 38% 70%, ${g.colors[2]} 70%)"></div><p>${g.text}</p>
+      <code>${g.code}</code>
+      <div class="row"><button class="btn primary" id="copy">Copy code</button><button class="btn" id="close">Close</button></div>
+      <p class="small">In Soulstrap: Settings → Theme maker → paste the code → Load. The theme maker unlocks at 100 hours played (testers and beta users have it already).</p>`;
+  } else if (g.kind === 'gift') {
+    inner += `<img src="${g.image}" alt="The Soulstrap Christmas logo"><p>${g.text}</p>
+      <div class="row"><a class="btn primary" href="${g.image}" download="Soulstrap Christmas logo.png">Download</a><button class="btn" id="close">Close</button></div>`;
+  } else {
+    inner += `<div class="icon">${g.icon}</div><p>${g.text}</p><div class="row"><a class="btn primary" href="/#download">Get Soulstrap</a><button class="btn" id="close">Close</button></div>`;
+  }
+  body.innerHTML = inner;
+  body.querySelector('#close').onclick = () => dialog.close();
+  const copy = body.querySelector('#copy');
+  if (copy) copy.onclick = async () => { try { await navigator.clipboard.writeText(g.code); copy.textContent = 'Copied!'; } catch { copy.textContent = 'Select and copy it above'; } };
+  dialog.showModal();
+  draw();
+}
+dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+draw();
+
+// Snow.
+const canvas = document.querySelector('.snow');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const ctx = canvas.getContext('2d');
+  let flakes = [];
+  const size = () => { canvas.width = innerWidth * devicePixelRatio; canvas.height = innerHeight * devicePixelRatio; flakes = Array.from({ length: Math.min(140, Math.floor(innerWidth / 9)) }, () => ({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: (Math.random() * 2 + .6) * devicePixelRatio, s: Math.random() * .6 + .25, w: Math.random() * Math.PI * 2 })); };
+  size(); addEventListener('resize', size);
+  (function tick() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = 'rgba(235,240,255,.75)';
+    for (const f of flakes) {
+      f.y += f.s * devicePixelRatio; f.w += .01; f.x += Math.sin(f.w) * .4 * devicePixelRatio;
+      if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  })();
+}
+</script>
+</body>
+</html>

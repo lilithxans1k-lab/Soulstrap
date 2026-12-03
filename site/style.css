@@ -152,3 +152,7 @@ footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 560px; te
 .price.soon { pointer-events: none; opacity: .55; }
 @media (max-width: 860px) { .plus-grid { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .prices { grid-template-columns: 1fr; } }
+
+.advent-banner { text-decoration: none; color: #fde68a; border-color: #f43f5e66; background: linear-gradient(100deg, rgba(244,63,94,.18), rgba(34,197,94,.14)); margin-bottom: 10px; }
+.advent-banner:hover { border-color: #fde68a; }
+.advent-banner[hidden], .advent-link[hidden] { display: none; }

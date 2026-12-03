@@ -20,6 +20,7 @@
   <a class="brand" href="#top"><img src="img/logo-256.png" alt="" width="28" height="28">Soulstrap</a>
   <nav>
     <a href="#features">Features</a>
+    <a href="/advent" class="advent-link" hidden>Advent 🎄</a>
     <a href="#plus">Plus</a>
     <a href="#linux">Linux</a>
     <a href="#faq">FAQ</a>
@@ -29,6 +30,7 @@
 
 <main id="top">
   <section class="hero">
+    <a class="eyebrow advent-banner" href="/advent" hidden>🎄 The Advent Calendar is open: a new door every day</a><br>
     <p class="eyebrow"><span class="dot"></span> Version <span data-version>0.10.1</span> · free</p>
     <h1>Roblox, <span class="grad">your way.</span></h1>
     <p class="lead">Soulstrap launches Roblox for you and adds what it's missing: instant clips, your own crosshair, mods, themes, and titles that grow with your playtime.</p>
@@ -167,6 +169,8 @@
 </footer>
 
 <script>
+  // December: show the Advent Calendar.
+  if (new Date().getMonth() === 11) document.querySelectorAll('.advent-link, .advent-banner').forEach((el) => { el.hidden = false; });
   // Put the visitor's own system first.
   const linux = /Linux|X11/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent);
   if (linux) {
