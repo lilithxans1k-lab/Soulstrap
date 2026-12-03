@@ -20,6 +20,7 @@
   <a class="brand" href="#top"><img src="img/logo-256.png" alt="" width="28" height="28">Soulstrap</a>
   <nav>
     <a href="#features">Features</a>
+    <a href="#plus">Plus</a>
     <a href="#linux">Linux</a>
     <a href="#faq">FAQ</a>
     <a class="btn small" href="#download">Download</a>
@@ -97,6 +98,43 @@
     </div>
   </section>
 
+  <section id="plus" class="section">
+    <p class="eyebrow center"><span class="dot plus"></span> Soulstrap Plus</p>
+    <h2>Get more, keep Soulstrap going</h2>
+    <p class="sub">Everything you've seen above stays free. Plus adds new tools on top, and pays for the website and downloads.</p>
+    <div class="plus-grid">
+      <div class="card plus-card">
+        <h3>New tools</h3>
+        <ul class="ticks">
+          <li><b>Rejoin</b> the server you just left in one click</li>
+          <li><b>Saved servers</b>: star a server and come back to it</li>
+          <li><b>Per-game settings</b>: graphics and FPS cap switch for each game</li>
+          <li><b>FPS history</b>: a graph of every session</li>
+          <li><b>Clip gallery</b> with thumbnails, sorted by game</li>
+        </ul>
+      </div>
+      <div class="card plus-card">
+        <h3>Better clips</h3>
+        <ul class="ticks">
+          <li>Clips up to <b>5 minutes</b> long (2 minutes free)</li>
+          <li>Record at <b>120 FPS</b> (60 free)</li>
+        </ul>
+        <h3 class="gap">Show it off</h3>
+        <ul class="ticks">
+          <li>A shimmering <b>Plus badge</b> on your profile and Discord status</li>
+          <li><b>6</b> showcase achievements (3 free) and animated banners</li>
+          <li><b>Early access</b> to new versions</li>
+        </ul>
+      </div>
+    </div>
+    <div class="prices">
+      <a class="price" data-plus="monthly" href="/plus/monthly"><b>$1</b><span>per month</span><small>Cancel any time</small></a>
+      <a class="price best" data-plus="yearly" href="/plus/yearly"><em>Best value</em><b>$10</b><span>per year</span><small>Two months free</small></a>
+      <a class="price" data-plus="lifetime" href="/plus/lifetime"><b>$60</b><span>once</span><small>Plus forever</small></a>
+    </div>
+    <p class="fine center">Paid through Ko-fi. Afterwards, open Soulstrap → Settings → Soulstrap Plus, and enter the email you paid with. You need to be signed in with your Roblox account (no password needed).</p>
+  </section>
+
   <section id="download" class="section">
     <h2>Download Soulstrap</h2>
     <p class="sub">Version <span data-version>0.10.1</span>. Updates install themselves after that.</p>
@@ -117,7 +155,9 @@
     <h2>Questions</h2>
     <details><summary>Is Soulstrap safe for my account?</summary><p>Soulstrap never asks for your password and never reads your Roblox login cookie. Signing in is optional: you prove an account is yours by changing your avatar's skin colour for a moment, which only uses public information.</p></details>
     <details><summary>Will I get banned?</summary><p>Soulstrap has no cheats and doesn't touch the game while it runs. It launches Roblox, changes settings Roblox already allows, and swaps cosmetic files like cursors. Since September 2025, Roblox only accepts FFlags on its allowlist, and Soulstrap respects that.</p></details>
-    <details><summary>Does it cost anything?</summary><p>No. Soulstrap is free.</p></details>
+    <details><summary>Does it cost anything?</summary><p>No. Soulstrap is free, and everything it does today stays free. <a href="#plus">Soulstrap Plus</a> is optional: $1 a month, $10 a year or $60 once, for extra tools on top.</p></details>
+    <details><summary>How do I get Plus after paying?</summary><p>Open Soulstrap, sign in with your Roblox account in Settings (you only change your avatar's skin colour for a moment, no password), then go to Settings → Soulstrap Plus and enter the email you used on Ko-fi. Plus turns on straight away and works on Windows and Linux.</p></details>
+    <details><summary>What happens if I stop paying?</summary><p>Plus stays on until the time you paid for runs out, then Soulstrap goes back to the free version. Your clips, saved servers and settings are kept; the Plus-only parts just lock again until you come back.</p></details>
     <details><summary>What does Soulstrap record?</summary><p>Clips are recorded on your own PC and saved to your own Videos folder. Voice clipping only listens for "Soulstrap, clip that" while Roblox is open, and no audio is kept or sent anywhere.</p></details>
     <details><summary>How do I uninstall it?</summary><p>Delete the Soulstrap file. To remove its settings too, delete the Soulstrap folder in %LocalAppData% on Windows, or ~/.local/share/soulstrap on Linux.</p></details>
   </section>
@@ -136,6 +176,9 @@
     document.querySelector('.cta [data-os="linux"]').classList.add('primary');
     document.querySelector('.cta [data-os="windows"]').classList.remove('primary');
   }
+  // Plus opens once the Ko-fi links are in _redirects (/plus/monthly, /plus/yearly, /plus/lifetime).
+  const plusOpen = false;
+  if (!plusOpen) document.querySelectorAll('.price').forEach((p) => { p.classList.add('soon'); p.querySelector('small').textContent = 'Opening soon'; });
   // Show the latest version if the update file is reachable.
   fetch('/latest.json').then((r) => r.ok ? r.json() : null).then((j) => {
     if (j && j.version) document.querySelectorAll('[data-version]').forEach((el) => el.textContent = j.version);
