@@ -158,3 +158,24 @@ footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 560px; te
 .advent-banner[hidden], .advent-link[hidden] { display: none; }
 .beta-note { max-width: 720px; margin: 26px auto 0; padding: 14px 18px; border-radius: 14px; text-align: center; color: var(--text);
   background: linear-gradient(100deg, rgba(255,138,216,.14), rgba(195,166,255,.14)); border: 1px solid rgba(255,138,216,.35); }
+
+/* ---- Discord, VirusTotal, credits ---- */
+.discord-link { display: inline-flex; align-items: center; gap: 7px; }
+.discord-link svg { width: 18px; height: 18px; fill: currentColor; }
+.btn.discord { background: #5865F2; border-color: transparent; color: #fff; box-shadow: 0 10px 34px -12px rgba(88,101,242,.8); }
+.btn.discord:hover { background: #4752c4; }
+.btn.discord svg { width: 22px; height: 22px; }
+.community { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 34px 36px; border-radius: 22px; border: 1px solid rgba(88,101,242,.45);
+  background: radial-gradient(500px 220px at 0 0, rgba(88,101,242,.25), transparent 70%), var(--surface); }
+.community h2 { text-align: left; font-size: clamp(28px, 3.6vw, 38px); }
+.community .sub { margin-top: 8px; }
+.vt-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 760px; margin: 14px auto 0; }
+.vt { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 14px; text-decoration: none; color: var(--text); border: 1px solid rgba(34,197,94,.35); background: rgba(34,197,94,.08); transition: border-color .15s; }
+.vt:hover { border-color: #22c55e; }
+.vt svg { width: 26px; height: 26px; fill: #22c55e; flex: none; }
+.vt b { display: block; font-size: 14px; font-weight: 600; }
+.vt small { color: var(--muted); font-size: 12.5px; }
+footer .made { margin: 8px 0 0; text-align: left; font-size: 14px; }
+footer .made b { color: var(--text); }
+@media (max-width: 760px) { .community { flex-direction: column; align-items: flex-start; padding: 26px 22px; } .vt-row { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .nav nav a.discord-link { display: inline-flex; } .discord-link span { display: none; } }
