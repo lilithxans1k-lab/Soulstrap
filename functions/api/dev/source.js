@@ -3,7 +3,8 @@
 // Needs the ADMIN_KEY secret (same key as the Admin page). Optional DEV_IPS: comma-separated IPs allowed in.
 import { json } from '../../../lib/plus.js';
 
-const OBJECT = 'soulstrap-source.zip';
+const OBJECT = 'soulstrap-source';
+const TYPES = { zip: 'application/zip', rar: 'application/vnd.rar', '7z': 'application/x-7z-compressed' };
 const MAX_BYTES = 95 * 1024 * 1024; // Cloudflare caps request bodies at 100 MB on the free plan
 
 function refuse(request, env) {
@@ -22,10 +23,11 @@ export async function onRequestGet({ request, env }) {
   if (no) return no;
   const obj = await env.SOURCE.get(OBJECT);
   if (!obj) return json({ error: 'No source backed up yet' }, 404);
+  const ext = obj.customMetadata?.ext || 'zip';
   return new Response(obj.body, {
     headers: {
-      'content-type': 'application/zip',
-      'content-disposition': `attachment; filename="${OBJECT}"`,
+      'content-type': TYPES[ext] || 'application/octet-stream',
+      'content-disposition': `attachment; filename="Soulstrap-source.${ext}"`,
       'cache-control': 'no-store',
     },
   });
@@ -37,6 +39,9 @@ export async function onRequestPut({ request, env }) {
   const size = Number(request.headers.get('content-length') || 0);
   if (!size) return json({ error: 'Empty upload' }, 400);
   if (size > MAX_BYTES) return json({ error: 'Too big' }, 413);
-  await env.SOURCE.put(OBJECT, request.body, { httpMetadata: { contentType: 'application/zip' } });
-  return json({ ok: true, bytes: size, at: new Date().toISOString() });
+  const name = decodeURIComponent(request.headers.get('x-file-name') || 'source.zip');
+  const ext = (name.split('.').pop() || '').toLowerCase();
+  if (!TYPES[ext]) return json({ error: 'Upload a .zip, .rar or .7z' }, 400);
+  await env.SOURCE.put(OBJECT, request.body, { httpMetadata: { contentType: TYPES[ext] }, customMetadata: { ext } });
+  return json({ ok: true, ext, bytes: size, at: new Date().toISOString() });
 }

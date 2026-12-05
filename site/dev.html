@@ -30,7 +30,7 @@
   <div class="row">
     <button id="down">Download source</button>
     <button id="up" class="ghost">Upload new backup…</button>
-    <input id="file" type="file" accept=".zip" hidden>
+    <input id="file" type="file" accept=".zip,.rar,.7z" hidden>
   </div>
   <div id="status"></div>
 </main>
@@ -40,9 +40,10 @@ const say = (t) => { $('status').textContent = t; };
 const key = () => $('key').value.trim();
 const busy = (on) => { $('down').disabled = $('up').disabled = on; };
 const why = async (r) => {
+  if (r.status === 400) return 'Only .zip, .rar or .7z files.';
   if (r.status === 403) return 'Wrong key, or this IP isn\'t allowed.';
-  if (r.status === 404) return 'Nothing backed up yet. Upload a zip first.';
-  if (r.status === 413) return 'Too big (max 95 MB). Leave bin and obj out of the zip.';
+  if (r.status === 404) return 'Nothing backed up yet. Upload a .zip, .rar or .7z first.';
+  if (r.status === 413) return 'Too big (max 95 MB). Leave bin and obj out of the archive.';
   if (r.status === 503) return 'Not set up on Cloudflare yet (ADMIN_KEY or the SOURCE bucket).';
   return 'Server answered ' + r.status + '.';
 };
@@ -54,7 +55,8 @@ $('down').onclick = async () => {
     const r = await fetch('/api/dev/source', { headers: { authorization: 'Bearer ' + key() }, cache: 'no-store' });
     if (!r.ok) return say(await why(r));
     const url = URL.createObjectURL(await r.blob());
-    const a = Object.assign(document.createElement('a'), { href: url, download: 'Soulstrap-source.zip' });
+    const name = decodeURIComponent((r.headers.get('content-disposition') || '').match(/filename="([^"]+)"/)?.[1] || 'Soulstrap-source.zip');
+    const a = Object.assign(document.createElement('a'), { href: url, download: name });
     a.click(); setTimeout(() => URL.revokeObjectURL(url), 10000);
     say('Downloaded.');
   } catch { say('Couldn\'t reach the server.'); }
@@ -67,7 +69,7 @@ $('file').onchange = async () => {
   if (!f) return;
   busy(true); say('Uploading ' + (f.size / 1048576).toFixed(1) + ' MB…');
   try {
-    const r = await fetch('/api/dev/source', { method: 'PUT', headers: { authorization: 'Bearer ' + key(), 'content-type': 'application/zip' }, body: f });
+    const r = await fetch('/api/dev/source', { method: 'PUT', headers: { authorization: 'Bearer ' + key(), 'content-type': 'application/octet-stream', 'x-file-name': encodeURIComponent(f.name) }, body: f });
     say(r.ok ? 'Backed up. This replaces the previous copy.' : await why(r));
   } catch { say('Couldn\'t reach the server.'); }
   finally { busy(false); }
