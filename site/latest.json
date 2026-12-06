@@ -1,10 +1,10 @@
 {
-    "version":  "0.14.0",
+    "version":  "0.14.1",
     "windows":  {
-                    "version":  "0.14.0",
-                    "file":  "Soulstrap-0.14.0.exe",
-                    "url":  "https://dl.soulstrap.cc/Soulstrap-0.14.0.exe",
-                    "sha256":  "d4ce21784ceba797d98cba2d0b6175a4e3f2bb00912735e1cce6790a8f1df1d9"
+                    "version":  "0.14.1",
+                    "file":  "Soulstrap-0.14.1.exe",
+                    "url":  "https://dl.soulstrap.cc/Soulstrap-0.14.1.exe",
+                    "sha256":  "b54182caf5ed68246678561f74689f3f9e13cd002732dbb4420e74b6b9b88411"
                 },
     "linux":  {
                   "file":  "Soulstrap-0.10.1-x86_64.AppImage",
