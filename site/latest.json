@@ -1,15 +1,15 @@
 {
-  "version": "0.13.0",
-  "windows": {
-    "version": "0.13.0",
-    "file": "Soulstrap-0.13.0.exe",
-    "url": "https://dl.soulstrap.cc/Soulstrap-0.13.0.exe",
-    "sha256": "9a740b515d0e88f61deb4da9cb3bf29fafe6a7f6be449b39a75f594ecf914e7e"
-  },
-  "linux": {
-    "file": "Soulstrap-0.10.1-x86_64.AppImage",
-    "url": "https://dl.soulstrap.cc/Soulstrap-0.10.1-x86_64.AppImage",
-    "sha256": "531d7c0faabc8546d0ee94d5d1201e321806fe76258b68c8646a4ece74d2e2f2",
-    "version": "0.10.1"
-  }
+    "version":  "0.14.0",
+    "windows":  {
+                    "version":  "0.14.0",
+                    "file":  "Soulstrap-0.14.0.exe",
+                    "url":  "https://dl.soulstrap.cc/Soulstrap-0.14.0.exe",
+                    "sha256":  "d4ce21784ceba797d98cba2d0b6175a4e3f2bb00912735e1cce6790a8f1df1d9"
+                },
+    "linux":  {
+                  "file":  "Soulstrap-0.10.1-x86_64.AppImage",
+                  "url":  "https://dl.soulstrap.cc/Soulstrap-0.10.1-x86_64.AppImage",
+                  "sha256":  "531d7c0faabc8546d0ee94d5d1201e321806fe76258b68c8646a4ece74d2e2f2",
+                  "version":  "0.10.1"
+              }
 }
