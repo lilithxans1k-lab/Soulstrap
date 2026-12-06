@@ -1,4 +1,4 @@
 # Download links on the site point here, so a new release only changes these two lines.
 # The files themselves live in the Cloudflare R2 bucket shown at dl.soulstrap.cc.
-/download/windows  https://raw.githubusercontent.com/lilithxans1k-lab/Soulstrap/main/Updates/Soulstrap-0.11.0.exe  302
+/download/windows  https://dl.soulstrap.cc/Soulstrap-0.13.0.exe  302
 /download/linux    https://dl.soulstrap.cc/Soulstrap-0.10.1-x86_64.AppImage  302
